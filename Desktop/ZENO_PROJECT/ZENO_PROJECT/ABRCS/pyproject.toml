@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abrcs"
+version = "0.1.0"
+description = "AI-based resource optimization and cost prediction for small-scale contractors"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115",
+  "joblib>=1.4",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pydantic>=2.8",
+  "scikit-learn>=1.5",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2"]
+
+[project.scripts]
+abrcs = "abrcs.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
